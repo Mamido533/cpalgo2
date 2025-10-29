@@ -1,0 +1,48 @@
+Algorithm SumOfDistinctElements
+    // Input two arrays (sets) and find sum of all distinct elements
+    Declare set1[10], set2[10]       // example sizes
+    Declare n1, n2, sum, i, j
+    Declare found as Boolean
+
+    Input n1                         // size of first set
+    For i ← 0 to n1-1 do
+        Input set1[i]
+    EndFor
+
+    Input n2                         // size of second set
+    For i ← 0 to n2-1 do
+        Input set2[i]
+    EndFor
+
+    sum ← 0
+
+    // --- Step 1: add elements from set1 that are not in set2 ---
+    For i ← 0 to n1-1 do
+        found ← false
+        For j ← 0 to n2-1 do
+            If set1[i] = set2[j] then
+                found ← true
+                Break
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set1[i]
+        EndIf
+    EndFor
+
+    // --- Step 2: add elements from set2 that are not in set1 ---
+    For i ← 0 to n2-1 do
+        found ← false
+        For j ← 0 to n1-1 do
+            If set2[i] = set1[j] then
+                found ← true
+                Break
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set2[i]
+        EndIf
+    EndFor
+
+    Output "Sum of distinct elements = ", sum
+EndAlgorithm

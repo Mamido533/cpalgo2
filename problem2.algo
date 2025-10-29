@@ -1,0 +1,86 @@
+//Procedure dot_product(v1, v2, n, ps)
+    // v1, v2 are arrays (passed by reference)
+    // n is passed by value
+    // ps is passed by reference (to return the result)
+
+    Declare i, j as integer
+    ps ← 0
+
+    // Compute dot product using nested loop
+    For i ← 0 to n-1 do
+        For j ← i to i do               // nested loop (shows loop inside loop)
+            ps ← ps + (v1[i] * v2[j])
+        EndFor
+    EndFor
+//EndProcedure
+//Algorithm CheckOrthogonalVectors
+    Declare v1[10], v2[10]
+    Declare n, ps, i as integer
+
+    Output "Enter number of elements in each vector:"
+    Input n
+
+    Output "Enter elements of vector v1:"
+    For i ← 0 to n-1 do
+        Input v1[i]
+    EndFor
+
+    Output "Enter elements of vector v2:"
+    For i ← 0 to n-1 do
+        Input v2[i]
+    EndFor
+
+    // Call the procedure
+    Call dot_product(v1, v2, n, ps)
+
+    // Check orthogonality
+    If ps = 0 then
+        Output "Vectors are orthogonal."
+    Else
+        Output "Vectors are NOT orthogonal."
+    EndIf
+//EndAlgorithm
+//Function dot_product(v1, v2, n) returns real
+    // v1, v2 are arrays passed by reference
+    // n is passed by value
+    Declare i, j as integer
+    Declare ps as real
+    ps ← 0
+
+    // Compute dot product using nested loop
+    For i ← 0 to n-1 do
+        For j ← i to i do
+            ps ← ps + (v1[i] * v2[j])
+        EndFor
+    EndFor
+
+    Return ps
+//EndFunction
+//Algorithm CheckOrthogonalVectors_Function
+    Declare v1[10], v2[10]
+    Declare n, ps, i as integer
+
+    Output "Enter number of elements in each vector:"
+    Input n
+
+    Output "Enter elements of vector v1:"
+    For i ← 0 to n-1 do
+        Input v1[i]
+    EndFor
+
+    Output "Enter elements of vector v2:"
+    For i ← 0 to n-1 do
+        Input v2[i]
+    EndFor
+
+    // Call function to compute dot product
+    ps ← dot_product(v1, v2, n)
+
+    // Check if orthogonal
+    If ps = 0 then
+        Output "Vectors are orthogonal."
+    Else
+        Output "Vectors are NOT orthogonal."
+    EndIf
+//EndAlgorithm
+
